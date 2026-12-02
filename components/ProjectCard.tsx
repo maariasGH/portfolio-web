@@ -9,64 +9,62 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <Wrapper
       {...wrapperProps}
-      className={`group flex flex-col gap-3 rounded-sm border p-5 transition-all ${
+      className={`project-card group flex flex-col gap-3 rounded-2xl border p-5 ${
         project.featured
-          ? "border-brass bg-paper text-ink shadow-[6px_6px_0_0_#2A3242]"
-          : "border-surfaceLine bg-surface text-paper hover:border-teal"
+          ? "border-brass/70 bg-gradient-to-br from-brass/15 via-surface to-surface text-paper shadow-[0_18px_50px_rgba(237,28,46,0.1)] hover:border-brass"
+          : "border-surfaceLine bg-surface/70 text-paper hover:border-brass/60 hover:bg-surface"
       } ${project.href ? "cursor-pointer" : ""}`}
     >
       <div className="flex items-center justify-between">
         <span
-          className={`font-mono text-[11px] tracking-widest ${
-            project.featured ? "text-brassDim" : "text-teal"
-          }`}
+          className="font-mono text-[10px] tracking-widest text-teal"
         >
           {project.exp}
         </span>
         {project.href && (
-          <span
-            className={`font-mono text-[11px] opacity-60 transition-opacity group-hover:opacity-100 ${
-              project.featured ? "text-ink" : "text-paperDim"
-            }`}
-          >
-            ver repo →
+          <span className="font-mono text-[10px] text-paperDim opacity-60 transition-all group-hover:translate-x-1 group-hover:opacity-100">
+            ↗
           </span>
         )}
       </div>
 
       <h3
-        className={`font-display text-lg leading-snug ${
-          project.featured ? "text-ink" : "text-paper"
+        className={`font-display leading-snug text-paper ${
+          project.featured ? "text-2xl sm:text-3xl" : "text-lg"
         }`}
       >
         {project.title}
       </h3>
 
-      <p
-        className={`font-mono text-[11px] uppercase tracking-wide ${
-          project.featured ? "text-brassDim" : "text-inkDim"
-        }`}
-      >
+      <p className="font-mono text-[10px] uppercase tracking-wide text-inkDim">
         {project.role}
       </p>
 
-      <p
-        className={`text-sm leading-relaxed ${
-          project.featured ? "text-ink/80" : "text-paperDim"
-        }`}
-      >
+      <p className="text-sm leading-relaxed text-paperDim">
         {project.summary}
       </p>
+
+      {project.highlights && (
+        <ul className="mt-1 grid gap-2 border-t border-white/10 pt-4 sm:grid-cols-2">
+          {project.highlights.map((highlight) => (
+            <li
+              key={highlight}
+              className="flex gap-2 text-xs leading-relaxed text-paperDim"
+            >
+              <span className="shrink-0 text-brass" aria-hidden="true">
+                &gt;
+              </span>
+              {highlight}
+            </li>
+          ))}
+        </ul>
+      )}
 
       <ul className="mt-1 flex flex-wrap gap-1.5">
         {project.tags.map((tag) => (
           <li
             key={tag}
-            className={`rounded-sm border px-2 py-0.5 font-mono text-[10px] ${
-              project.featured
-                ? "border-brassDim/40 text-brassDim"
-                : "border-surfaceLine text-paperDim"
-            }`}
+            className="rounded-full border border-surfaceLine bg-bg/60 px-2.5 py-1 font-mono text-[9px] text-paperDim"
           >
             {tag}
           </li>

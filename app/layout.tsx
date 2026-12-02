@@ -1,33 +1,18 @@
 import type { Metadata } from "next";
-import { Fraunces, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const plexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  variable: "--font-plex-sans",
-  weight: ["400", "500"],
-  display: "swap",
-});
 
 const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   variable: "--font-plex-mono",
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Mariano Arias — Desarrollador de Software",
+  title: "Mariano Arias — Backend & Full Stack",
   description:
-    "Portfolio de Mariano Arias, estudiante de la Tecnicatura Superior en Desarrollo de Software (IES N°9233, Santa Fe).",
+    "Portfolio de Mariano Arias, Técnico Superior en Desarrollo de Software. Backend, desarrollo full stack, proyectos y soluciones audiovisuales con IA.",
 };
 
 export default function RootLayout({
@@ -38,7 +23,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${fraunces.variable} ${plexSans.variable} ${plexMono.variable} bg-bg text-paper font-body antialiased`}
+        className={`${plexMono.variable} bg-bg text-paper font-body antialiased`}
       >
         {children}
       </body>

@@ -6,23 +6,27 @@
   scroll-behavior: smooth;
 }
 
+html {
+  scroll-padding-top: 6rem;
+}
+
 body {
-  background-color: #12161d;
+  background-color: #101012;
   background-image: radial-gradient(
     circle at 1px 1px,
-    rgba(237, 232, 220, 0.035) 1px,
+    rgba(255, 255, 255, 0.055) 1px,
     transparent 0
   );
-  background-size: 22px 22px;
+  background-size: 24px 24px;
 }
 
 ::selection {
-  background: #c79a4b;
-  color: #12161d;
+  background: #ed1c2e;
+  color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid #c79a4b;
+  outline: 2px solid #ed1c2e;
   outline-offset: 3px;
 }
 
@@ -37,37 +41,20 @@ body {
   }
 }
 
-.tab-cut {
-  clip-path: polygon(0 0, 100% 0, 100% 70%, 92% 100%, 0 100%);
-}
-
-.stamp-rotate {
-  transform: rotate(-8deg);
-}
-
-@keyframes stamp-in {
-  0% {
-    opacity: 0;
-    transform: rotate(-8deg) scale(2.2);
-  }
-  60% {
-    opacity: 1;
-    transform: rotate(-8deg) scale(0.94);
-  }
-  100% {
-    opacity: 1;
-    transform: rotate(-8deg) scale(1);
-  }
-}
-
-.animate-stamp {
-  animation: stamp-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
+.hero-stripes {
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(237, 28, 46, 0.95) 0,
+    rgba(237, 28, 46, 0.95) 9px,
+    rgba(16, 16, 18, 0.95) 9px,
+    rgba(16, 16, 18, 0.95) 18px
+  );
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -76,5 +63,54 @@ body {
 }
 
 .animate-rise {
-  animation: rise 0.6s ease-out both;
+  animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(0) rotate(-5deg);
+  }
+  to {
+    transform: translateY(-9px) rotate(-2deg);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite alternate;
+}
+
+.section-rule {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.project-card {
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.terminal-caret::after {
+  content: "_";
+  margin-left: 0.3em;
+  color: #ed1c2e;
+  animation: cursor-blink 1s steps(2, start) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .terminal-caret::after {
+    animation: none;
+  }
 }
